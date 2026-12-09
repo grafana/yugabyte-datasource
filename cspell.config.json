@@ -23,9 +23,11 @@
   "words": [
     "datasource",
     "datepart",
+    "dsconfig",
     "instancemgmt",
     "jsonencode",
     "libpq",
+    "passwordless",
     "PDC",
     "sqlds",
     "sqlutil",
