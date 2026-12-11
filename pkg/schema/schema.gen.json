@@ -1,0 +1,97 @@
+{
+  "targetApiVersion": "v0alpha1",
+  "settings": {
+    "spec": {
+      "type": "object",
+      "required": [
+        "url",
+        "user"
+      ],
+      "properties": {
+        "jsonData": {
+          "type": "object",
+          "required": [
+            "database"
+          ],
+          "properties": {
+            "database": {
+              "description": "Name of the YugabyteDB YSQL database to connect to and query (for example yb_demo or yugabyte).",
+              "type": "string"
+            },
+            "enableSecureSocksProxy": {
+              "description": "Route the YugabyteDB connection through Grafana's Secure Socks Proxy (Private Data Source Connect / PDC) to reach instances inside a private network. Only takes effect when the Secure Socks Proxy is enabled on the Grafana instance.",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "url": {
+          "description": "Host name or IP address and port of the YugabyteDB YSQL endpoint in host:port format (for example localhost:5433, or [::1]:5433 for IPv6). The port is required (YugabyteDB YSQL defaults to 5433) and no URL scheme (such as http:// or postgres://) should be included. Connections always use sslmode=allow; custom TLS/SSL certificate options are not supported.",
+          "type": "string",
+          "pattern": "^(\\[[^\\]]+\\]|[^:/\\s]+):([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$"
+        },
+        "user": {
+          "description": "Database user login name used to authenticate with YugabyteDB.",
+          "type": "string"
+        }
+      }
+    },
+    "secureValues": [
+      {
+        "key": "password",
+        "description": "Database user password, stored encrypted and write-only. Optional when the YugabyteDB server allows passwordless authentication."
+      }
+    ]
+  },
+  "settingsExamples": {
+    "examples": {
+      "default": {
+        "summary": "Standard YugabyteDB connection",
+        "description": "Connect to a YugabyteDB YSQL instance using host:port, database name, username, and password.",
+        "value": {
+          "apiVersion": "datasource.grafana.app/v0alpha1",
+          "kind": "DataSource",
+          "metadata": {
+            "name": "yugabyte-main"
+          },
+          "secure": {
+            "password": {
+              "create": "secret-password"
+            }
+          },
+          "spec": {
+            "jsonData": {
+              "database": "yb_demo"
+            },
+            "url": "yugabyte.example.com:5433",
+            "user": "yugabyte"
+          }
+        }
+      },
+      "pdc": {
+        "summary": "YugabyteDB with Private Data Source Connect (PDC)",
+        "description": "Connect to a private YugabyteDB instance routed through Grafana's Secure Socks Proxy.",
+        "value": {
+          "apiVersion": "datasource.grafana.app/v0alpha1",
+          "kind": "DataSource",
+          "metadata": {
+            "name": "yugabyte-private"
+          },
+          "secure": {
+            "password": {
+              "create": "secret-password"
+            }
+          },
+          "spec": {
+            "jsonData": {
+              "database": "yb_demo",
+              "enableSecureSocksProxy": true
+            },
+            "url": "yugabyte.internal:5433",
+            "user": "yugabyte"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/dsconfig/refs/tags/dsconfig/v0.0.14/dsconfig/schema.json",
+  "schemaVersion": "v1",
+  "pluginType": "grafana-yugabyte-datasource",
+  "pluginName": "Yugabyte",
+  "docURL": "https://grafana.com/docs/plugins/grafana-yugabyte-datasource/latest/configure/",
+  "fields": [
+    {
+      "id": "connection.url",
+      "key": "url",
+      "label": "Host URL",
+      "description": "Host name or IP address and port of the YugabyteDB YSQL endpoint in host:port format (for example localhost:5433, or [::1]:5433 for IPv6). The port is required (YugabyteDB YSQL defaults to 5433) and no URL scheme (such as http:// or postgres://) should be included. Connections always use sslmode=allow; custom TLS/SSL certificate options are not supported.",
+      "valueType": "string",
+      "target": "root",
+      "role": "endpoint.baseUrl",
+      "required": true,
+      "examples": ["localhost:5433", "yugabyte.example.com:5433", "[::1]:5433"],
+      "validations": [
+        {
+          "type": "pattern",
+          "pattern": "^(\\[[^\\]]+\\]|[^:/\\s]+):([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+          "message": "Must be in host:port format (or [ipv6]:port) with a numeric port between 1 and 65535 and no URL scheme, for example localhost:5433."
+        }
+      ],
+      "ui": {
+        "component": "input",
+        "placeholder": "localhost:5433"
+      }
+    },
+    {
+      "id": "connection.database",
+      "key": "database",
+      "label": "Database",
+      "description": "Name of the YugabyteDB YSQL database to connect to and query (for example yb_demo or yugabyte).",
+      "valueType": "string",
+      "target": "jsonData",
+      "required": true,
+      "examples": ["yb_demo", "yugabyte"],
+      "ui": {
+        "component": "input",
+        "placeholder": "yb_demo"
+      }
+    },
+    {
+      "id": "auth.user",
+      "key": "user",
+      "label": "Username",
+      "description": "Database user login name used to authenticate with YugabyteDB.",
+      "valueType": "string",
+      "target": "root",
+      "role": "auth.basic.username",
+      "required": true,
+      "examples": ["yugabyte"],
+      "ui": {
+        "component": "input",
+        "placeholder": "yugabyte"
+      }
+    },
+    {
+      "id": "auth.password",
+      "key": "password",
+      "label": "Password",
+      "description": "Database user password, stored encrypted and write-only. Optional when the YugabyteDB server allows passwordless authentication.",
+      "valueType": "string",
+      "target": "secureJsonData",
+      "role": "auth.basic.password",
+      "ui": {
+        "component": "input",
+        "placeholder": "********"
+      }
+    },
+    {
+      "id": "additional.enableSecureSocksProxy",
+      "key": "enableSecureSocksProxy",
+      "label": "Secure Socks Proxy Enabled",
+      "description": "Route the YugabyteDB connection through Grafana's Secure Socks Proxy (Private Data Source Connect / PDC) to reach instances inside a private network. Only takes effect when the Secure Socks Proxy is enabled on the Grafana instance.",
+      "valueType": "boolean",
+      "target": "jsonData",
+      "defaultValue": false,
+      "ui": {
+        "component": "switch"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "connection",
+      "title": "Connection",
+      "description": "YugabyteDB host, port, and database settings.",
+      "order": 1,
+      "ui": {
+        "icon": "database"
+      },
+      "fieldRefs": ["connection.url", "connection.database"]
+    },
+    {
+      "id": "auth",
+      "title": "Authentication",
+      "description": "Database user credentials for YugabyteDB.",
+      "order": 2,
+      "ui": {
+        "icon": "lock"
+      },
+      "fieldRefs": ["auth.user", "auth.password"]
+    },
+    {
+      "id": "additional",
+      "title": "Additional Settings",
+      "description": "Optional network proxy settings.",
+      "order": 3,
+      "optional": true,
+      "ui": {
+        "icon": "sliders-v-alt"
+      },
+      "fieldRefs": ["additional.enableSecureSocksProxy"]
+    }
+  ],
+  "instructions": [
+    {
+      "msg": "Yugabyte uses YSQL username and password authentication. Set top-level user (required) and secureJsonData.password (optional, omit if passwordless auth is configured).",
+      "tags": ["llm", "auth"]
+    }
+  ]
+}
