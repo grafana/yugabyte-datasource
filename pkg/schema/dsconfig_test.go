@@ -35,6 +35,8 @@ func TestPlugin(t *testing.T) {
 						Summary:     "Standard YugabyteDB connection",
 						Description: "Connect to a YugabyteDB YSQL instance using host:port, database name, username, and password.",
 						Value: map[string]any{
+							"apiVersion": "datasource.grafana.app/v0alpha1",
+							"kind":       "DataSource",
 							"metadata": map[string]any{
 								"name": "yugabyte-main",
 							},
@@ -58,6 +60,8 @@ func TestPlugin(t *testing.T) {
 						Summary:     "YugabyteDB with Private Data Source Connect (PDC)",
 						Description: "Connect to a private YugabyteDB instance routed through Grafana's Secure Socks Proxy.",
 						Value: map[string]any{
+							"apiVersion": "datasource.grafana.app/v0alpha1",
+							"kind":       "DataSource",
 							"metadata": map[string]any{
 								"name": "yugabyte-private",
 							},

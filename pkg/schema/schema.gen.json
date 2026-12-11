@@ -49,6 +49,8 @@
         "summary": "Standard YugabyteDB connection",
         "description": "Connect to a YugabyteDB YSQL instance using host:port, database name, username, and password.",
         "value": {
+          "apiVersion": "datasource.grafana.app/v0alpha1",
+          "kind": "DataSource",
           "metadata": {
             "name": "yugabyte-main"
           },
@@ -70,6 +72,8 @@
         "summary": "YugabyteDB with Private Data Source Connect (PDC)",
         "description": "Connect to a private YugabyteDB instance routed through Grafana's Secure Socks Proxy.",
         "value": {
+          "apiVersion": "datasource.grafana.app/v0alpha1",
+          "kind": "DataSource",
           "metadata": {
             "name": "yugabyte-private"
           },
