@@ -20,8 +20,9 @@ jobs:
       id-token: write
     with:
       pdc-network-name: datasources-pdc-network-aws-datasourcese2e
-      bench-prepare-cmd: yarn install --immutable && yarn playwright install chromium
-      bench-execute-cmd: yarn e2e
+      # Bench runs each command without a shell, so use ';' to separate them.
+      bench-prepare-cmd: npm ci; npx playwright install chromium
+      bench-execute-cmd: npm run e2e
       repo-secrets: |
         DS_INSTANCE_HOST=yugabyte-datasource/yugabyte:url
         DS_INSTANCE_USERNAME=yugabyte-datasource/yugabyte:user
